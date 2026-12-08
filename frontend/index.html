@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>CineAPI | Catalogo de peliculas</title>
+
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <h1>CINE<span>API</span></h1>
+
+        <div class="header-actions">
+            <a href="/docs" target="_blank"
+               rel="noopener">Swagger UI</a>
+
+            <button id="logout" hidden>
+                Cerrar sesion
+            </button>
+        </div>
+    </header>
+
+    <main>
+
+        <section id="loginSection" class="login-card">
+
+            <p class="eyebrow">PANEL DE ADMINISTRACION</p>
+
+            <h2>Bienvenido a CineAPI</h2>
+
+            <p>Inicia sesion para administrar tus peliculas.</p>
+
+            <form id="loginForm">
+
+                <label for="email">Correo electronico</label>
+                <input type="email" id="email"
+                       placeholder="Correo electronico"
+                       autocomplete="username" required>
+
+                <label for="password">Contrasena</label>
+                <input type="password" id="password"
+                       placeholder="Contrasena"
+                       autocomplete="current-password"
+                       required>
+
+                <button type="submit">
+                    Iniciar sesion
+                </button>
+
+            </form>
+
+        </section>
+
+        <section id="dashboard" hidden>
+
+            <div class="dashboard-title">
+                <div>
+                    <p class="eyebrow">ADMINISTRACION</p>
+                    <h2>Catalogo de peliculas</h2>
+                    <p>Gestiona tu coleccion desde la web.</p>
+                </div>
+
+                <button id="newMovie">
+                    + Nueva pelicula
+                </button>
+            </div>
+
+            <div class="stats">
+
+                <article>
+                    <p>Total de peliculas</p>
+                    <h2 id="movieCount">0</h2>
+                </article>
+
+                <article>
+                    <p>Estado de la API</p>
+                    <h2 id="apiStatus">Sin verificar</h2>
+                </article>
+
+            </div>
+
+            <div id="movieEditor" class="editor" hidden>
+
+                <h2 id="formTitle">Nueva pelicula</h2>
+
+                <form id="movieForm">
+
+                    <label for="title">Titulo</label>
+                    <input id="title" minlength="3"
+                           maxlength="100" required>
+
+                    <label for="overview">Descripcion</label>
+                    <textarea id="overview" minlength="5"
+                              maxlength="500"
+                              required></textarea>
+
+                    <div class="form-grid">
+
+                        <div>
+                            <label for="year">Anio</label>
+                            <input type="number" id="year"
+                                   min="1900" max="2100"
+                                   required>
+                        </div>
+
+                        <div>
+                            <label for="rating">Calificacion</label>
+                            <input type="number" id="rating"
+                                   min="0" max="10"
+                                   step="0.1" required>
+                        </div>
+
+                    </div>
+
+                    <label for="category">Categoria</label>
+                    <input id="category" minlength="3"
+                           maxlength="30" required>
+
+                    <div class="actions">
+
+                        <button type="submit">
+                            Guardar pelicula
+                        </button>
+
+                        <button type="button"
+                                id="cancelEdit"
+                                class="secondary">
+                            Cancelar
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+            <input type="search" id="search"
+                   placeholder="Buscar por titulo o categoria...">
+
+            <div id="moviesList" class="movies-grid"></div>
+
+        </section>
+
+        <p id="message" role="status"
+           aria-live="polite"></p>
+
+    </main>
+
+    <footer>
+        CineAPI | FastAPI + JWT + SQLAlchemy
+    </footer>
+
+</body>
+</html>
